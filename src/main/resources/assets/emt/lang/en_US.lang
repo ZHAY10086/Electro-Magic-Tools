@@ -45,6 +45,26 @@ tooltip.EMT.output.double.lava=when fed with Ignis Centivis
 tooltip.EMT.output.double.half.height=Higher output at heights (x1 at y = 5, x3 at y=220)
 tooltip.EMT.output.double.half.low=Higher output at depths (x1 at y = 220, x3 at y=5)
 
+#=============The One Ring Tooltip=============
+tooltip.EMT.oneRing.whispers=The Ring whispers to you, promising power. But at what cost? Long-term usage is NOT advised.
+tooltip.EMT.oneRing.warning=Can RUIN your game if you don't understand what this does. READ THE QUEST!!
+
+#=============The One Ring Chat=============
+chat.EMT.oneRing.wear.1=You have worn the Ring. Your soul has now been temporarily tainted.
+chat.EMT.oneRing.wear.2=Beware of wearing the ring. The tainting will only increase, and strange things will start happening.
+
+chat.EMT.oneRing.corruption.early.1=The Ring somehow feels heavy
+chat.EMT.oneRing.corruption.early.2=The Ring falters
+chat.EMT.oneRing.corruption.early.3=The Ring suddenly starts to glow purple
+chat.EMT.oneRing.corruption.early.4=Your body suddenly starts to glow purple
+
+chat.EMT.oneRing.corruption.mid.1=Your arms feel heavy
+chat.EMT.oneRing.corruption.mid.2=The Ring corrupts
+chat.EMT.oneRing.corruption.mid.3=Your body resonates with the Ring and suddenly starts to glow purple ominously
+
+chat.EMT.oneRing.unequip.1=You removed the Ring. Maybe you should think twice before using it next time?
+chat.EMT.oneRing.unequip.2=Nooo, don't remove me! I give you great power!
+
 #=============Entity Names=============
 entity.EMT.laser.name=Laser
 entity.EMT.archer.name=Guardian Snowman

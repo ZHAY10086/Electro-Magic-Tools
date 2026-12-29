@@ -44,6 +44,26 @@ tooltip.EMT.output.double.lava=每秒供给0.01vis火之要素时发电量
 tooltip.EMT.output.double.half.height=位置越高发电量越高(y=5时1倍，y=220时3倍)
 tooltip.EMT.output.double.half.low=位置越低发电量越高(y=220时1倍，y=5时3倍)
 
+#=============The One Ring Tooltip=============
+tooltip.EMT.oneRing.whispers=魔戒正在向你低语，许诺赐予你无上力量。但代价又是什么呢？强烈不建议长期佩戴。
+tooltip.EMT.oneRing.warning=若不了解其机制，可能会彻底毁掉你的存档。请务必先阅读任务书！！
+
+#=============The One Ring Chat=============
+chat.EMT.oneRing.wear.1=你戴上了魔戒。你的灵魂已被暂时腐化。
+chat.EMT.oneRing.wear.2=小心别戴着它太久。腐化只会不断加深，怪事也将接踵而至。
+
+chat.EMT.oneRing.corruption.early.1=魔戒莫名变得沉重起来
+chat.EMT.oneRing.corruption.early.2=魔戒的力量动摇了一下
+chat.EMT.oneRing.corruption.early.3=魔戒突然泛起一阵紫光
+chat.EMT.oneRing.corruption.early.4=你的身体突然泛起一阵紫光
+
+chat.EMT.oneRing.corruption.mid.1=你感到双臂沉重无比
+chat.EMT.oneRing.corruption.mid.2=魔戒的腐化正在侵蚀你
+chat.EMT.oneRing.corruption.mid.3=你的身体与魔戒产生了共鸣，突然泛起一阵不祥的紫光
+
+chat.EMT.oneRing.unequip.1=你摘下了魔戒。下次使用前，或许你该三思而后行？
+chat.EMT.oneRing.unequip.2=不——别摘下我！我能赐予你无尽的力量！
+
 #=============Entity Names=============
 entity.EMT.laser.name=镭射器
 entity.EMT.archer.name=雪人守卫

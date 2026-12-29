@@ -12,8 +12,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.IIcon;
 
 import baubles.api.BaubleType;
@@ -62,11 +64,9 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
 
     @Override
     public void addInformation(ItemStack itemStack, EntityPlayer player, List<String> list, boolean par4) {
-        String colourCode = "" + EnumChatFormatting.DARK_RED;
-        list.add(
-                colourCode
-                        + "The Ring whispers to you, promising power. But at what cost? Long-term usage is NOT advised.");
-        list.add(colourCode + "Can RUIN your game if you don't understand what this does. READ THE QUEST!!");
+        String colourCode = EMTTextHelper.RED;
+        list.add(colourCode + EMTTextHelper.localize("tooltip.EMT.oneRing.whispers"));
+        list.add(colourCode + EMTTextHelper.localize("tooltip.EMT.oneRing.warning"));
         super.addInformation(itemStack, player, list, par4);
     }
 
@@ -92,6 +92,13 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
         } else {
             return null;
         }
+    }
+
+    private void sendLocalizedChat(EntityPlayer player, EnumChatFormatting color, String key) {
+        ChatComponentTranslation message = new ChatComponentTranslation(key);
+        message.setChatStyle(new ChatStyle().setColor(color));
+        message.appendText(EMTTextHelper.END);
+        player.addChatMessage(message);
     }
 
     private NBTTagCompound getOrSetForgeTag(EntityPlayer pPlayer) {
@@ -165,29 +172,29 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
             if (corruption == 0) {
                 player.addPotionEffect(new PotionEffect(Potion.invisibility.id, 2000, 4, false));
                 player.addPotionEffect(new PotionEffect(Potion.resistance.id, 2000, 4, false));
-                ((EntityPlayer) player).addChatMessage(
-                        new ChatComponentText(
-                                EMTTextHelper.PURPLE + "You have worn the Ring. Your soul has now been temporarily "
-                                        + EMTTextHelper.PURPLE
-                                        + "tainted. "
-                                        + EMTTextHelper.RED
-                                        + EMTTextHelper.ITALIC
-                                        + "Beware of wearing the ring. The tainting will only "
-                                        + EMTTextHelper.RED
-                                        + EMTTextHelper.ITALIC
-                                        + "increase, and strange things will start happening."));
+                IChatComponent wearMessage = new ChatComponentTranslation("chat.EMT.oneRing.wear.1");
+                wearMessage.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.DARK_PURPLE));
+                IChatComponent wearWarning = new ChatComponentTranslation("chat.EMT.oneRing.wear.2");
+                wearWarning.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.DARK_RED).setItalic(true));
+                wearMessage.appendSibling(wearWarning);
+                wearMessage.appendText(EMTTextHelper.END);
+                ((EntityPlayer) player).addChatMessage(wearMessage);
             }
             // First effect should become active after ~1 Minute
             if (corruption > 60 && corruption < 400 && random.nextInt(100) == 0) {
-                ((EntityPlayer) player)
-                        .addChatMessage(new ChatComponentText(EMTTextHelper.PURPLE + "The Ring somehow feels heavy"));
+                sendLocalizedChat(
+                        (EntityPlayer) player,
+                        EnumChatFormatting.DARK_PURPLE,
+                        "chat.EMT.oneRing.corruption.early.1");
                 player.addPotionEffect(new PotionEffect(Potion.digSlowdown.id, 200, 3, false));
                 if (random.nextBoolean()) player.addPotionEffect(new PotionEffect(Potion.blindness.id, 500, 4, false));
                 else player.addPotionEffect(new PotionEffect(Potion.confusion.id, 500, 4, false));
             }
             if (corruption > 30 && random.nextInt(80) == 0) {
-                ((EntityPlayer) player)
-                        .addChatMessage(new ChatComponentText(EMTTextHelper.PURPLE + "The Ring falters"));
+                sendLocalizedChat(
+                        (EntityPlayer) player,
+                        EnumChatFormatting.DARK_PURPLE,
+                        "chat.EMT.oneRing.corruption.early.2");
                 player.removePotionEffect(14);
                 player.removePotionEffect(11);
                 player.removePotionEffect(5);
@@ -203,8 +210,10 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
                 player.addPotionEffect(new PotionEffect(Potion.confusion.id, 200, 1, false));
             }
             if (corruption >= 150 && corruption < 8000 && random.nextInt(150) == 0) {
-                ((EntityPlayer) player)
-                        .addChatMessage(new ChatComponentText(EMTTextHelper.PURPLE + "Your arms feel heavy"));
+                sendLocalizedChat(
+                        (EntityPlayer) player,
+                        EnumChatFormatting.DARK_PURPLE,
+                        "chat.EMT.oneRing.corruption.mid.1");
                 player.addPotionEffect(new PotionEffect(Potion.digSlowdown.id, 600, 4, false));
                 player.addPotionEffect(new PotionEffect(Potion.weakness.id, 600, 4, false));
             }
@@ -219,18 +228,24 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
             if (corruption >= 60) { // worn more than 1 minute
                 if (random.nextInt(100) == 0) { // every 100 seconds
                     getItemWarpLevel(stack, true);
-                    ((EntityPlayer) player).addChatMessage(
-                            new ChatComponentText(EMTTextHelper.PURPLE + "The Ring suddenly starts to glow purple"));
+                    sendLocalizedChat(
+                            (EntityPlayer) player,
+                            EnumChatFormatting.DARK_PURPLE,
+                            "chat.EMT.oneRing.corruption.early.3");
                 }
                 if (random.nextInt(300) == 2) { // randomly every 5 minutes
                     ThaumcraftApiHelper.addWarpToPlayer((EntityPlayer) player, 15, true); // adds 15 temp warp
-                    ((EntityPlayer) player).addChatMessage(
-                            new ChatComponentText(EMTTextHelper.PURPLE + "Your body suddenly starts to glow purple"));
+                    sendLocalizedChat(
+                            (EntityPlayer) player,
+                            EnumChatFormatting.DARK_PURPLE,
+                            "chat.EMT.oneRing.corruption.early.4");
                 }
                 if (corruption >= 180) { // if you wear it for 3 minutes
                     if (random.nextInt(290) == 1) {
-                        ((EntityPlayer) player)
-                                .addChatMessage(new ChatComponentText(EMTTextHelper.PURPLE + "The Ring corrupts"));
+                        sendLocalizedChat(
+                                (EntityPlayer) player,
+                                EnumChatFormatting.DARK_PURPLE,
+                                "chat.EMT.oneRing.corruption.mid.2");
                         ThaumcraftApiHelper.addWarpToPlayer((EntityPlayer) player, 10 + random.nextInt(20), true); // adds
                                                                                                                    // 10-30
                                                                                                                    // temp
@@ -242,10 +257,10 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
                                                                                                                    // easy
                                                                                                                    // to
                                                                                                                    // remove
-                        ((EntityPlayer) player).addChatMessage(
-                                new ChatComponentText(
-                                        EMTTextHelper.PURPLE
-                                                + "Your body resonates with the Ring and suddenly starts to glow purple ominously"));
+                        sendLocalizedChat(
+                                (EntityPlayer) player,
+                                EnumChatFormatting.DARK_PURPLE,
+                                "chat.EMT.oneRing.corruption.mid.3");
                     }
                 }
             }
@@ -295,12 +310,8 @@ public class ItemOneRing extends ItemBase implements IBauble, IWarpingGear, IRun
         boolean tRet = false;
         if (random.nextInt(5) == 0) {
             tRet = true;
-            ((EntityPlayer) player).addChatMessage(
-                    new ChatComponentText(
-                            EMTTextHelper.GREEN
-                                    + "You removed the Ring. Maybe you should think twice before using it next time?"));
-        } else((EntityPlayer) player).addChatMessage(
-                new ChatComponentText(EMTTextHelper.PURPLE + "Nooo, don't remove me! I give you great power!"));
+            sendLocalizedChat((EntityPlayer) player, EnumChatFormatting.DARK_GREEN, "chat.EMT.oneRing.unequip.1");
+        } else sendLocalizedChat((EntityPlayer) player, EnumChatFormatting.DARK_PURPLE, "chat.EMT.oneRing.unequip.2");
 
         return tRet;
     }
